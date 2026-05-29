@@ -18,9 +18,10 @@ class Record:
 
     def edit_phone(self, old_phone, new_phone):
         phone  = self.find_phone(old_phone)
-        if phone is not None:
-            self.phones.remove(phone)
-            self.phones.append(Phone(new_phone))
+        if phone is None:
+            raise ValueError("Phone not found")
+        self.phones.append(Phone(new_phone))
+        self.phones.remove(phone)
 
     def find_phone(self, phone: str) -> Phone | None:
         for p in self.phones:
