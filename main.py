@@ -17,7 +17,7 @@ def parse_input(user_input):
 
 def main():
     book = AddressBook()
-    #from_old_book(book)
+    from_old_book(book)
 
     print(bot_menu())
 

@@ -9,5 +9,7 @@ def input_error(func):
             return "Enter the argument for the command"
         except KeyError as e:
             return f"Contact {str(e)} not found"
+        except AttributeError as e:
+            return f"Contact not found"
 
     return wrapper
